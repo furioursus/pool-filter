@@ -238,7 +238,48 @@
     if (backfillPending) backfillSlugs(rows);
   };
 
-  const backfillSlugs = async (rows) => {
+  const RELOAD_MSG = 'Pool Filter was updated. Reload this page to keep using it.';
+  let observer = null;
+  let dead = false;
+
+  const contextAlive = () => {
+    try {
+      return Boolean(chrome.runtime?.id);
+    } catch {
+      return false;
+    }
+  };
+
+  const shutdown = () => {
+    if (dead) return;
+    dead = true;
+    ready = false;
+    observer?.disconnect();
+    window.removeEventListener('popstate', schedule);
+    stopWatch();
+  };
+
+  const isInvalidated = (err) => !contextAlive() || /context invalidated/i.test(err?.message || '');
+
+  const withContext = async (fn, { quiet = false } = {}) => {
+    if (!contextAlive()) {
+      shutdown();
+      if (!quiet) toast(RELOAD_MSG);
+      return null;
+    }
+    try {
+      return await fn();
+    } catch (err) {
+      if (!isInvalidated(err)) throw err;
+      shutdown();
+      if (!quiet) toast(RELOAD_MSG);
+      return null;
+    }
+  };
+
+  const backfillSlugs = (rows) => withContext(() => doBackfill(rows), { quiet: true });
+
+  const doBackfill = async (rows) => {
     backfillPending = false;
     const fresh = await MPSF.load();
     let changed = false;
@@ -280,18 +321,20 @@
     toastTimer = setTimeout(() => toastEl?.remove(), 8000);
   };
 
-  const toggleSeller = async (slug, name) => {
-    const fresh = await MPSF.load();
-    const before = fresh.blocked;
-    if (MPSF.find(before, slug, name)) {
-      revealed.delete(slug);
-      await MPSF.save({ blocked: before.filter((e) => !MPSF.matches(e, slug, name)) });
-      toast(`${name} is no longer hidden.`, 'Undo', () => MPSF.save({ blocked: before }));
-    } else {
-      await MPSF.save({ blocked: [...before, { slug, name }] });
-      toast(`Hid ${name}.`, 'Undo', () => MPSF.save({ blocked: before }));
-    }
-  };
+  const toggleSeller = (slug, name) =>
+    withContext(async () => {
+      const fresh = await MPSF.load();
+      const before = fresh.blocked;
+      const undo = () => withContext(() => MPSF.save({ blocked: before }));
+      if (MPSF.find(before, slug, name)) {
+        revealed.delete(slug);
+        await MPSF.save({ blocked: before.filter((e) => !MPSF.matches(e, slug, name)) });
+        toast(`${name} is no longer hidden.`, 'Undo', undo);
+      } else {
+        await MPSF.save({ blocked: [...before, { slug, name }] });
+        toast(`Hid ${name}.`, 'Undo', undo);
+      }
+    });
 
   const findSellersButton = () =>
     [...document.querySelectorAll('button')].find(
@@ -519,6 +562,10 @@
   };
   const tick = () => {
     scheduled = false;
+    if (!contextAlive()) {
+      shutdown();
+      return;
+    }
     if (location.pathname !== lastPath) {
       lastPath = location.pathname;
       revealed.clear();
@@ -541,17 +588,20 @@
     return false;
   });
 
-  chrome.storage.onChanged.addListener(async (_changes, area) => {
+  chrome.storage.onChanged.addListener((_changes, area) => {
     if (area !== 'sync') return;
-    state = await MPSF.load();
-    schedule();
+    withContext(async () => {
+      state = await MPSF.load();
+      schedule();
+    }, { quiet: true });
   });
 
-  (async () => {
+  withContext(async () => {
     state = await MPSF.load();
     ready = true;
-    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+    observer = new MutationObserver(schedule);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
     window.addEventListener('popstate', schedule);
     schedule();
-  })();
+  }, { quiet: true });
 })();
