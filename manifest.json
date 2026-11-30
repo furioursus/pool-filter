@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Mana Pool Seller Filter",
+  "version": "0.1.0",
+  "description": "Hide or minimize chosen sellers on Mana Pool listings, and re-apply your seller exclude/include list in the cart optimizer.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://manapool.com/*"],
+  "action": {
+    "default_title": "Mana Pool Seller Filter",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "popup/popup.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://manapool.com/*"],
+      "js": ["shared.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manapool-seller-filter@extension.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

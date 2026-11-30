@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mana Pool Seller Filter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <h1>Seller Filter</h1>
+        <p class="sub">for Mana Pool</p>
+      </header>
+
+      <section class="card" aria-labelledby="h-listings">
+        <h2 id="h-listings">On listings</h2>
+        <div class="seg" role="radiogroup" aria-label="How hidden sellers appear">
+          <label><input type="radio" name="display" value="minimize" /> <span>Minimize</span></label>
+          <label><input type="radio" name="display" value="hide" /> <span>Hide completely</span></label>
+        </div>
+        <p class="hint" id="display-hint"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-blocked">
+        <div class="row-head">
+          <h2 id="h-blocked">Hidden sellers</h2>
+          <span class="count" id="blocked-count">0</span>
+        </div>
+        <ul class="list" id="blocked-list"></ul>
+        <p class="empty" id="blocked-empty">None yet. Click the eye icon next to a seller's name on any card page.</p>
+        <form class="add" id="blocked-add">
+          <label class="sr" for="blocked-input">Seller name</label>
+          <input id="blocked-input" type="text" placeholder="Add by exact store name" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="h-opt">
+        <h2 id="h-opt">Cart optimizer</h2>
+        <div class="seg" role="radiogroup" aria-label="Optimizer seller mode">
+          <label><input type="radio" name="optimizerMode" value="exclude" /> <span>Exclude hidden sellers</span></label>
+          <label><input type="radio" name="optimizerMode" value="include" /> <span>Only use preferred</span></label>
+        </div>
+
+        <div id="preferred-block" hidden>
+          <div class="row-head">
+            <h3>Preferred sellers</h3>
+            <span class="count" id="preferred-count">0</span>
+          </div>
+          <ul class="list" id="preferred-list"></ul>
+          <p class="empty" id="preferred-empty">Add the stores you want the optimizer limited to.</p>
+          <form class="add" id="preferred-add">
+            <label class="sr" for="preferred-input">Preferred seller name</label>
+            <input id="preferred-input" type="text" placeholder="Exact store name" autocomplete="off" />
+            <button type="submit">Add</button>
+          </form>
+        </div>
+
+        <label class="check"><input type="checkbox" id="optimizerAuto" /> <span>Apply automatically when I open the optimizer</span></label>
+        <label class="check"><input type="checkbox" id="optimizerReplace" /> <span>Replace whatever sellers the optimizer already has selected</span></label>
+
+        <button type="button" class="primary" id="apply-now">Apply to optimizer now</button>
+        <p class="status" id="apply-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="backup" aria-labelledby="h-backup" hidden>
+        <h2 id="h-backup">Backup &amp; restore</h2>
+        <p class="hint">Settings sync through your browser account. Export a file to move them to another browser.</p>
+        <div class="btns">
+          <button type="button" id="export">Export JSON</button>
+          <label class="file-btn">Import JSON<input type="file" id="import" accept="application/json,.json" /></label>
+        </div>
+        <p class="status" id="backup-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="foot">
+        <button type="button" class="link" id="open-full">Backup &amp; restore…</button>
+      </footer>
+    </main>
+    <script src="../shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

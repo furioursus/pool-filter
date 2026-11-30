@@ -1,0 +1,145 @@
+.mpsf-hidden {
+  display: none !important;
+}
+
+.mpsf-collapsed > :not(.mpsf-bar) {
+  display: none !important;
+}
+
+.mpsf-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 6px 10px;
+  border: 1px dashed #9aa3b2;
+  border-radius: 6px;
+  background: #f4f6f9;
+  color: #4a5363;
+  font: 500 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.mpsf-bar__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mpsf-bar__name {
+  font-weight: 600;
+  color: #1f2733;
+}
+
+.mpsf-bar .mpsf-link {
+  margin-left: auto;
+}
+
+.mpsf-link {
+  flex: none;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #1d4ed8;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.mpsf-link:hover {
+  background: #e8eefc;
+}
+
+.mpsf-link:focus-visible,
+.mpsf-toggle:focus-visible,
+.mpsf-opt-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.mpsf-link--invert {
+  color: #bcd0ff;
+}
+
+.mpsf-link--invert:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.mpsf-toggle {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8a94a6;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.mpsf-toggle:hover,
+.mpsf-toggle:focus-visible {
+  background: #e8eefc;
+  color: #1d4ed8;
+  opacity: 1;
+}
+
+.mpsf-toggle[data-state="on"] {
+  color: #c2410c;
+  opacity: 1;
+}
+
+.mpsf-pill,
+.mpsf-toast {
+  position: fixed;
+  z-index: 2147483000;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 6px 20px -6px rgb(15 23 42 / 0.35);
+}
+
+.mpsf-pill {
+  left: 16px;
+  border: 1px solid #cfd6e2;
+  background: #fff;
+  color: #1f2733;
+}
+
+.mpsf-toast {
+  right: 16px;
+  background: #1f2733;
+  color: #f4f6f9;
+}
+
+.mpsf-opt-row {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .mpsf-pill,
+  .mpsf-toast {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .mpsf-pill + .mpsf-toast {
+    bottom: 64px;
+  }
+}
