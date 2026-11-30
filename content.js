@@ -461,12 +461,12 @@
       let message = summarize(mode, result.added, result.missing);
       if (isRetry) message = `Mana Pool reset your seller list, so it was re-applied. ${message}`;
       if (!ok) message += ' Mana Pool did not confirm the change; open “Sellers & shipping options” to check.';
-      toast(`Seller Filter: ${message}`);
+      toast(`Pool Filter: ${message}`);
       if (ok && !isRetry) watchForReset(result.added.length);
       return { ok, message, added: result.added, missing: result.missing };
     } catch (err) {
       const message = err?.message || String(err);
-      toast(`Seller Filter: ${message}`);
+      toast(`Pool Filter: ${message}`);
       return { ok: false, message };
     } finally {
       applying = false;

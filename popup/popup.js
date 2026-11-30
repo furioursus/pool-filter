@@ -100,11 +100,11 @@
   $('open-full').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
   $('export').addEventListener('click', () => {
-    const data = { app: 'mana-pool-seller-filter', version: 1, exportedAt: new Date().toISOString(), ...state };
+    const data = { app: 'pool-filter', version: 1, exportedAt: new Date().toISOString(), ...state };
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `manapool-seller-filter-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `pool-filter-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     $('backup-status').textContent = 'Exported.';
@@ -126,7 +126,7 @@
       await MPSF.save({ settings, blocked, preferred });
       $('backup-status').textContent = `Imported ${blocked.length} hidden and ${preferred.length} preferred sellers.`;
     } catch {
-      $('backup-status').textContent = 'That file is not a Seller Filter export.';
+      $('backup-status').textContent = 'That file is not a Pool Filter export.';
     }
   });
 

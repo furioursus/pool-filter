@@ -1,4 +1,4 @@
-# Mana Pool Seller Filter
+# Pool Filter
 
 A free browser extension for Chrome and Firefox that hides sellers you don't want to see on Mana Pool, and remembers which sellers to leave out when you use the cart optimizer.
 
@@ -13,7 +13,7 @@ A free browser extension for Chrome and Firefox that hides sellers you don't wan
 
 1. Go to `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and choose the unzipped folder.
-3. Click the puzzle-piece icon in the toolbar and pin **Mana Pool Seller Filter**.
+3. Click the puzzle-piece icon in the toolbar and pin **Pool Filter**.
 
 **Firefox**
 
