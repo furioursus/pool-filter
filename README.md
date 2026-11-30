@@ -61,3 +61,7 @@ This is an unofficial, fan-made tool. It isn't made, endorsed, or supported by M
 The extension only changes how manapool.com looks in your own browser and clicks the optimizer's seller settings for you. It never adds to your cart, checks out, or buys anything, and it doesn't collect or send your data anywhere. Your lists stay in your browser.
 
 You use it at your own risk. It comes as is, with no guarantees, and I'm not responsible for missed deals, wrong orders, or anything else that happens while it's installed. Mana Pool can change their site at any time, which may break things, so always double-check your cart and optimizer settings before you check out. If something looks wrong, turn the extension off and open an issue on this repo.
+
+## License
+
+Free to use, change, and share under the [MIT License](LICENSE).
