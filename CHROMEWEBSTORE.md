@@ -140,6 +140,7 @@ https://github.com/furioursus/pool-filter/blob/main/PRIVACY.md
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
 | 0.2.0 | 2026-11-30 | First store release: hide or minimize sellers on card pages, manage the list, apply it to the cart optimizer, back up and restore. | Submitted 2026-12-01, awaiting review |
+| 0.2.1 | 2026-12-01 | Plain-language README for everyday users. No change to how the add-on works. | GitHub only; not uploaded to the store |
 
 ## Review Notes
 

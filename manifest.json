@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pool Filter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Hide or minimize chosen sellers on Mana Pool listings, and re-apply your seller exclude/include list in the cart optimizer.",
   "icons": {
     "16": "icons/icon-16.png",

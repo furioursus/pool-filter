@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pool Filter
 // @namespace    https://github.com/furioursus/pool-filter
-// @version      0.2.0
+// @version      0.2.1
 // @description  Hide or minimize chosen sellers on Mana Pool listings, and re-apply your seller exclude/include list in the cart optimizer.
 // @author       Christopher Kennedy-Nuñez
 // @license      MIT
