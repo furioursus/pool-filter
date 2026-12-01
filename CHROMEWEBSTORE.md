@@ -1,8 +1,8 @@
 # Chrome Web Store Listing — Pool Filter
 
-> Last Updated: 2026-11-30
+> Last Updated: 2026-12-01
 
-Everything the Chrome Web Store developer dashboard asks for, ready to paste. Items marked **Decision** are christopher's to fill in before submitting.
+Everything the Chrome Web Store developer dashboard asks for, ready to paste. Version 0.2.0 was submitted on 2026-12-01 and is awaiting review. Chrome doesn't let extensions script the dashboard, so submissions there are done by hand.
 
 ## Store Listing
 
@@ -51,7 +51,7 @@ SUPPORT
 Found a bug or have an idea? Open an issue at https://github.com/furioursus/pool-filter/issues
 ```
 
-**Category** — **Decision.** Suggested: **Shopping**, since it's for buying cards. **Tools** also fits.
+**Category** — christopher's choice, set in the dashboard at submission. **Shopping** was suggested, since it's for buying cards; **Tools** also fits.
 
 **Single Purpose**
 
@@ -116,7 +116,7 @@ https://github.com/furioursus/pool-filter/blob/main/PRIVACY.md
 
 ## Distribution
 
-- **Visibility** — **Decision.** Public (findable in the store), or Unlisted (only people with the link).
+- **Visibility** — christopher's choice, set in the dashboard at submission: Public (findable in the store) or Unlisted (only people with the link).
 - **Regions** — All regions.
 - **Price** — Free.
 
@@ -126,6 +126,8 @@ https://github.com/furioursus/pool-filter/blob/main/PRIVACY.md
 - **Contact Email** — same as Pool Deck's listing.
 - **Support URL** — https://github.com/furioursus/pool-filter/issues
 - **Homepage URL** — https://github.com/furioursus/pool-filter
+- **Official URL** — blank. It only offers domains verified in Google Search Console.
+- **Mature content** — off.
 
 ## Package
 
@@ -137,16 +139,16 @@ https://github.com/furioursus/pool-filter/blob/main/PRIVACY.md
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.2.0 | 2026-11-30 | First store release: hide or minimize sellers on card pages, manage the list, apply it to the cart optimizer, back up and restore. | Draft |
+| 0.2.0 | 2026-11-30 | First store release: hide or minimize sellers on card pages, manage the list, apply it to the cart optimizer, back up and restore. | Submitted 2026-12-01, awaiting review |
 
 ## Review Notes
 
 ### Test instructions
 
-Paste this into the dashboard's test-instructions field:
+Leave Credentials blank; Mana Pool needs no account for this. Paste this into Additional instructions (430 of 500 characters):
 
 ```text
-No account is needed to see listings. Open https://manapool.com/card/c21/263/sol-ring and click the small eye icon next to any seller's name: that seller's listing collapses to a "Hidden seller" bar, and an Undo message appears. The toolbar popup lists hidden sellers and switches between Minimize and Hide completely. To try the optimizer part, add a card to the cart, open https://manapool.com/optimizer, and click "Apply saved exclude list" under "Sellers & shipping options". The extension sends no data anywhere.
+No account needed. Open https://manapool.com/card/c21/263/sol-ring and click the small eye icon next to any seller's name: the listing collapses to a "Hidden seller" bar and an Undo message appears. The toolbar popup lists hidden sellers. For the optimizer, add any card to the cart, open https://manapool.com/optimizer and click "Apply saved exclude list" under "Sellers & shipping options". The extension sends no data anywhere.
 ```
 
 ### Known Issues / Limitations
