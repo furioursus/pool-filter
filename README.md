@@ -2,12 +2,21 @@
 
 A free add-on for Chrome and Firefox that hides the Mana Pool sellers you don't want to buy from, and keeps them out of the cart optimizer too. It also works with Tampermonkey or Violentmonkey.
 
+## Get it from a store
+
+- **Chrome, Edge, or Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/kpblcgmckjbaifkehhchckecegbgbjjo)
+- **Firefox** (version 140 or later): [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pool-filter/)
+
+Both stores are still reviewing Pool Filter, so these links may not work yet. Until they do, install it by hand with the steps below.
+
 ## Download
+
+To install by hand, you need the files first.
 
 1. On this page, click the green **Code** button, then **Download ZIP**.
 2. Unzip it somewhere you'll keep it, like your Documents folder. Don't delete the folder afterward, or the add-on stops working.
 
-## Install
+## Install by hand
 
 **Chrome, Edge, or Brave**
 
