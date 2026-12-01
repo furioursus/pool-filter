@@ -1,4 +1,6 @@
 const MPSF = (() => {
+  const KEYS = ['settings', 'blocked', 'preferred'];
+
   const DEFAULT_SETTINGS = {
     display: 'minimize',
     optimizerMode: 'exclude',
@@ -6,7 +8,26 @@ const MPSF = (() => {
     optimizerReplace: true,
   };
 
+  const CHOICES = { display: ['minimize', 'hide'], optimizerMode: ['exclude', 'include'] };
+
+  let store = typeof chrome !== 'undefined' && chrome.storage?.sync ? chrome.storage.sync : null;
+  const useStore = (next) => {
+    store = next;
+  };
+
   const norm = (s) => (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+  const cleanSettings = (raw) => {
+    const out = { ...DEFAULT_SETTINGS };
+    if (!raw || typeof raw !== 'object') return out;
+    for (const k of Object.keys(out)) {
+      const v = raw[k];
+      if (typeof v !== typeof out[k]) continue;
+      if (CHOICES[k] && !CHOICES[k].includes(v)) continue;
+      out[k] = v;
+    }
+    return out;
+  };
 
   const cleanList = (list) => {
     if (!Array.isArray(list)) return [];
@@ -26,9 +47,9 @@ const MPSF = (() => {
   };
 
   const load = async () => {
-    const raw = await chrome.storage.sync.get(['settings', 'blocked', 'preferred']);
+    const raw = (await store.get(KEYS)) || {};
     return {
-      settings: { ...DEFAULT_SETTINGS, ...(raw.settings || {}) },
+      settings: cleanSettings(raw.settings),
       blocked: cleanList(raw.blocked),
       preferred: cleanList(raw.preferred),
     };
@@ -36,10 +57,10 @@ const MPSF = (() => {
 
   const save = async (patch) => {
     const out = {};
-    if (patch.settings) out.settings = { ...DEFAULT_SETTINGS, ...patch.settings };
+    if (patch.settings) out.settings = cleanSettings(patch.settings);
     if (patch.blocked) out.blocked = cleanList(patch.blocked);
     if (patch.preferred) out.preferred = cleanList(patch.preferred);
-    await chrome.storage.sync.set(out);
+    await store.set(out);
   };
 
   const matches = (entry, slug, name) =>
@@ -47,5 +68,7 @@ const MPSF = (() => {
 
   const find = (list, slug, name) => list.find((e) => matches(e, slug, name));
 
-  return { DEFAULT_SETTINGS, norm, cleanList, load, save, matches, find };
+  return { KEYS, DEFAULT_SETTINGS, useStore, norm, cleanSettings, cleanList, load, save, matches, find };
 })();
+
+if (typeof module !== 'undefined') module.exports = MPSF;

@@ -1,4 +1,5 @@
-:root {
+:root,
+:host {
   --bg: #f4f6f9;
   --card: #ffffff;
   --ink: #1f2733;
@@ -11,7 +12,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root,
+  :host {
     --bg: #12161d;
     --card: #1b212b;
     --ink: #e8ecf2;
